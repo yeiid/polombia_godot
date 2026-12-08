@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/character_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "presidente_banda"
+display_name = "El de la Banda"
+role = "Orador de Doble Visión"
+quote = "Escuchen el canto del pajarito presupuestal."
+bio = "Doble lente espiral, banda tricolor de cartón y flora nativa en la cabeza. Ágil, versátil y veloz al disparar evidencia."
+sprite_path = "res://assets/sprites/characters/presidente_banda.png"
+glb_path = "res://assets/models/characters/presidente_banda.glb"
+prefer_glb = true
+standee_height = 2.0
+model_scale = 1.0
+cardboard_tint = Color(0.56, 0.45, 0.34, 1)
+accent_color = Color(0.18, 0.56, 0.94, 1)
+speed_multiplier = 1.06
+reload_multiplier = 0.86
+jump_multiplier = 1.06
+max_health = 105

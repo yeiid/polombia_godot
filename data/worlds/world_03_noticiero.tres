@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="WorldData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/world_data.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_mission"]
+
+[sub_resource type="Resource" id="Mission_tv_teleprompter"]
+script = ExtResource("2_mission")
+id = "tv_teleprompter"
+title = "Sabotear teleprompter y encuestas infladas [E]"
+description = "Desconecta el teleprompter de titulares falsos y la consola de encuestas maquilladas."
+target_count = 2
+credibility_reward = 10
+xp_reward = 30
+
+[sub_resource type="Resource" id="Mission_tv_panel"]
+script = ExtResource("2_mission")
+id = "tv_panel"
+title = "Exponer al panel y dron oculto [1 Flash / 2 Sello]"
+description = "Revela con [1] Flash al Dron de Bodega y derriba al panel con [2] Sello CENSURA."
+target_count = 3
+credibility_reward = 8
+xp_reward = 30
+
+[sub_resource type="Resource" id="Mission_tv_pauta"]
+script = ExtResource("2_mission")
+id = "tv_pauta"
+title = "Capturar contratos de pauta y guiones ocultos [1/E]"
+description = "Fotografía el contrato de pauta fantasma y el guion de preguntas cómodas."
+target_count = 2
+credibility_reward = 8
+xp_reward = 25
+
+[sub_resource type="Resource" id="Mission_tv_pose"]
+script = ExtResource("2_mission")
+id = "tv_pose"
+title = "Hacer pose en vivo frente a la pantalla central [F o G]"
+description = "Sube a la marca de Cámara 1 y lánzate un '¡Firme por la Patria!' [F] o 'Discurso' [G] en vivo."
+target_count = 1
+credibility_reward = 15
+xp_reward = 45
+
+[resource]
+script = ExtResource("1_world")
+id = "noticiero"
+order_index = 3
+display_name = "Mundo 3: Estudio de Noticieros"
+short_name = "3. Noticieros"
+subtitle = "Emisión En Vivo: Todo Está Inventado"
+description = "Mundo de sabotaje mediático: desconecta teleprompters, expón al panel en vivo, captura pautas fantasmas e interrumpe la señal con una pose épica."
+scene_path = "res://scenes/world/level_noticiero.tscn"
+next_world_id = ""
+theme_color = Color(0.24, 0.56, 0.96, 1)
+world_mode = "studio"
+available_weapons = Array[String](["flash", "sello"])
+unlocked_weapons_start = Array[String](["flash", "sello"])
+allow_poses = true
+missions = Array[ExtResource("2_mission")]([SubResource("Mission_tv_teleprompter"), SubResource("Mission_tv_panel"), SubResource("Mission_tv_pauta"), SubResource("Mission_tv_pose")])

@@ -1,0 +1,31 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot-specific ignores
+*.translation
+
+# Imported textures and caches (keep *.import files!)
+export_presets.cfg
+
+# Build outputs
+builds/
+export/
+*.apk
+*.aab
+*.pck
+*.x86_64
+*.exe
+*.wasm
+
+# Mono / C# (if added later)
+.mono/
+data_*/
+mono_crash.*.json
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.tmp

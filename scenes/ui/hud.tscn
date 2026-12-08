@@ -1,0 +1,468 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="2_pause"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.14, 0.1, 0.07, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.68, 0.49, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.08, 0.06, 0.04, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.36, 0.25, 0.7)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_fill"]
+bg_color = Color(0.18, 0.78, 0.42, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cred_fill"]
+bg_color = Color(0.96, 0.76, 0.1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_reload_fill"]
+bg_color = Color(0.28, 0.78, 0.98, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_alert"]
+bg_color = Color(0.62, 0.1, 0.1, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.8, 0.08, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_interact"]
+bg_color = Color(0.12, 0.09, 0.07, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.8, 0.08, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_feedback"]
+bg_color = Color(0.09, 0.07, 0.05, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.8, 0.08, 0.95)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 7.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_controls_pill"]
+bg_color = Color(0.08, 0.06, 0.05, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.62, 0.5, 0.34, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 5.0
+content_margin_right = 14.0
+content_margin_bottom = 5.0
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="RootControl" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopMargin" type="MarginContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+
+[node name="TopRow" type="HBoxContainer" parent="RootControl/TopMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="LeftPanel" type="PanelContainer" parent="RootControl/TopMargin/TopRow"]
+custom_minimum_size = Vector2(236, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/TopMargin/TopRow/LeftPanel"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="CharacterHeader" type="HBoxContainer" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CharPortrait" type="TextureRect" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox/CharacterHeader"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CharMeta" type="VBoxContainer" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox/CharacterHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="CharNameLabel" type="Label" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox/CharacterHeader/CharMeta"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.8, 0.08, 1)
+theme_override_font_sizes/font_size = 14
+text = "EL LLORÓN"
+text_overrun_behavior = 3
+
+[node name="CharModeLabel" type="Label" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox/CharacterHeader/CharMeta"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "MODO: PNG 2.5D"
+
+[node name="HealthHeader" type="HBoxContainer" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox"]
+layout_mode = 2
+
+[node name="HealthTitle" type="Label" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox/HealthHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "SALUD"
+
+[node name="HealthValue" type="Label" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox/HealthHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.96, 0.62, 1)
+theme_override_font_sizes/font_size = 12
+text = "100 / 100"
+
+[node name="HealthBar" type="ProgressBar" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_health_fill")
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="CredHeader" type="HBoxContainer" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox"]
+layout_mode = 2
+
+[node name="CredTitle" type="Label" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox/CredHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "CREDIBILIDAD"
+
+[node name="CredibilityValue" type="Label" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox/CredHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.2, 1)
+theme_override_font_sizes/font_size = 12
+text = "50%"
+
+[node name="CredibilityBar" type="ProgressBar" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_cred_fill")
+max_value = 100.0
+value = 50.0
+show_percentage = false
+
+[node name="ControlsRow" type="HBoxContainer" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="CameraButton" type="Button" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox/ControlsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+text = "CÁMARA: AMPLIA [C]"
+text_overrun_behavior = 3
+
+[node name="MenuButton" type="Button" parent="RootControl/TopMargin/TopRow/LeftPanel/VBox/ControlsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "MENÚ [ESC]"
+
+[node name="CenterBox" type="VBoxContainer" parent="RootControl/TopMargin/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="MissionPanel" type="PanelContainer" parent="RootControl/TopMargin/TopRow/CenterBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/TopMargin/TopRow/CenterBox/MissionPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="WorldTitle" type="Label" parent="RootControl/TopMargin/TopRow/CenterBox/MissionPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.8, 0.08, 1)
+theme_override_font_sizes/font_size = 14
+text = "MUNDO 1: LA SELVA"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="MissionList" type="Label" parent="RootControl/TopMargin/TopRow/CenterBox/MissionPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 0.96)
+theme_override_font_sizes/font_size = 12
+text = "[ ] Misiones del mundo"
+autowrap_mode = 3
+
+[node name="FeedbackPanel" type="PanelContainer" parent="RootControl/TopMargin/TopRow/CenterBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_feedback")
+
+[node name="FeedbackLabel" type="Label" parent="RootControl/TopMargin/TopRow/CenterBox/FeedbackPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.84, 0.22, 1)
+theme_override_font_sizes/font_size = 13
+text = "Aviso"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HazardPanel" type="PanelContainer" parent="RootControl/TopMargin/TopRow/CenterBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_alert")
+
+[node name="HazardLabel" type="Label" parent="RootControl/TopMargin/TopRow/CenterBox/HazardPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_font_sizes/font_size = 13
+text = "¡ALERTA DE PELIGRO!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RightPanel" type="PanelContainer" parent="RootControl/TopMargin/TopRow"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/TopMargin/TopRow/RightPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="WeaponModeBadge" type="Label" parent="RootControl/TopMargin/TopRow/RightPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "MODO EXPLORACIÓN"
+horizontal_alignment = 2
+
+[node name="WeaponName" type="Label" parent="RootControl/TopMargin/TopRow/RightPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.8, 0.08, 1)
+theme_override_font_sizes/font_size = 14
+text = "CÁMARA-ESCÁNER"
+horizontal_alignment = 2
+text_overrun_behavior = 3
+
+[node name="WeaponAmmo" type="Label" parent="RootControl/TopMargin/TopRow/RightPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 0.86, 1)
+theme_override_font_sizes/font_size = 13
+text = "10 / ∞"
+horizontal_alignment = 2
+
+[node name="ReloadBar" type="ProgressBar" parent="RootControl/TopMargin/TopRow/RightPanel/VBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 9)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_reload_fill")
+max_value = 100.0
+show_percentage = false
+
+[node name="AmmoGrid" type="GridContainer" parent="RootControl/TopMargin/TopRow/RightPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+
+[node name="PoseSeparator" type="HSeparator" parent="RootControl/TopMargin/TopRow/RightPanel/VBox"]
+layout_mode = 2
+
+[node name="PoseTitle" type="Label" parent="RootControl/TopMargin/TopRow/RightPanel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.78, 0.56, 0.95)
+theme_override_font_sizes/font_size = 10
+text = "POSES DEL PERSONAJE"
+horizontal_alignment = 2
+
+[node name="PoseGrid" type="GridContainer" parent="RootControl/TopMargin/TopRow/RightPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+
+[node name="Crosshair" type="ColorRect" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.98, 0.8, 0.08, 0.9)
+
+[node name="BottomMargin" type="MarginContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+
+[node name="BottomBox" type="VBoxContainer" parent="RootControl/BottomMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="InteractRow" type="CenterContainer" parent="RootControl/BottomMargin/BottomBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="InteractPanel" type="PanelContainer" parent="RootControl/BottomMargin/BottomBox/InteractRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_interact")
+
+[node name="InteractLabel" type="Label" parent="RootControl/BottomMargin/BottomBox/InteractRow/InteractPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.84, 0.2, 1)
+theme_override_font_sizes/font_size = 14
+text = "[E] Interactuar"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ControlsPanel" type="PanelContainer" parent="RootControl/BottomMargin/BottomBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_controls_pill")
+
+[node name="ControlsHint" type="Label" parent="RootControl/BottomMargin/BottomBox/ControlsPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.93, 0.86, 0.94)
+theme_override_font_sizes/font_size = 12
+text = "WASD Mover | SHIFT Correr | ESPACIO Saltar | E Interactuar | CLIC IZQ Escáner | F/G/Z/X Poses | CLIC DER Cámara | ESC Menú"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PauseMenu" parent="." instance=ExtResource("2_pause")]

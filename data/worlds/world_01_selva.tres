@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="WorldData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/world_data.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_mission"]
+
+[sub_resource type="Resource" id="Mission_selva_minas"]
+script = ExtResource("2_mission")
+id = "selva_minas"
+title = "Buscar y desactivar minas quiebra-patas [E]"
+description = "Escanea con la Cámara-Escáner [CLIC] y desactiva las 4 minas del sendero con [E]."
+target_count = 4
+credibility_reward = 10
+xp_reward = 30
+
+[sub_resource type="Resource" id="Mission_selva_evidencia"]
+script = ExtResource("2_mission")
+id = "selva_evidencia"
+title = "Tomar evidencia de la obra fantasma [CLIC/E]"
+description = "Fotografía las facturas y actas de la carretera invisible pagada al 100%."
+target_count = 3
+credibility_reward = 8
+xp_reward = 25
+
+[sub_resource type="Resource" id="Mission_selva_flora"]
+script = ExtResource("2_mission")
+id = "selva_flora"
+title = "Catalogar flora nativa de la reserva [CLIC/E]"
+description = "Registra la Palma de Cera, la Orquídea Cattleya y el Frailejón nativo."
+target_count = 3
+credibility_reward = 7
+xp_reward = 25
+
+[sub_resource type="Resource" id="Mission_selva_pose"]
+script = ExtResource("2_mission")
+id = "selva_pose"
+title = "Posar '¡Firme por la Patria!' frente al cartel de Obra 0% [F]"
+description = "Párate en el punto de foto junto al letrero de la obra y pulsa [F] para inaugurar la nada."
+target_count = 1
+credibility_reward = 12
+xp_reward = 35
+
+[resource]
+script = ExtResource("1_world")
+id = "selva"
+order_index = 1
+display_name = "Mundo 1: La Selva"
+short_name = "1. La Selva"
+subtitle = "Exploración, Minas y Obra Fantasma"
+description = "Mundo de exploración y reconocimiento: desactiva 4 minas quiebra-patas, documenta la obra fantasma, cataloga flora nativa e inaugura el cartel con la pose Firme por la Patria."
+scene_path = "res://scenes/world/level_selva.tscn"
+next_world_id = "exito"
+theme_color = Color(0.28, 0.78, 0.36, 1)
+world_mode = "exploration"
+available_weapons = Array[String](["flash"])
+unlocked_weapons_start = Array[String](["flash"])
+allow_poses = true
+missions = Array[ExtResource("2_mission")]([SubResource("Mission_selva_minas"), SubResource("Mission_selva_evidencia"), SubResource("Mission_selva_flora"), SubResource("Mission_selva_pose")])

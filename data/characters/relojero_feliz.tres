@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/character_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "relojero_feliz"
+display_name = "El Optimizador"
+role = "Encuestador del Progreso Infinito"
+quote = "¡Las gráficas suben incluso cuando bajan!"
+bio = "Impulsado por engranajes y optimismo compulsivo. Equilibrado en movilidad, salto y precisión con la Cámara-Cañón."
+sprite_path = "res://assets/sprites/characters/relojero_feliz.png"
+glb_path = "res://assets/models/characters/relojero_feliz.glb"
+prefer_glb = true
+standee_height = 1.95
+model_scale = 1.0
+cardboard_tint = Color(0.64, 0.49, 0.31, 1)
+accent_color = Color(0.95, 0.42, 0.24, 1)
+speed_multiplier = 1.05
+reload_multiplier = 0.92
+jump_multiplier = 1.05
+max_health = 100

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/character_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "el_lloron"
+display_name = "El Llorón"
+role = "Víctima Profesional de Cartón"
+quote = "¡Esto es una persecución de cartón corrugado!"
+bio = "Llora a chorros en rueda de prensa, pero cuando toca esquivar minas o recargar la Cámara-Cañón corre más rápido que nadie."
+sprite_path = "res://assets/sprites/characters/el_lloron.png"
+glb_path = "res://assets/models/characters/el_lloron.glb"
+prefer_glb = true
+standee_height = 1.95
+model_scale = 1.0
+cardboard_tint = Color(0.62, 0.48, 0.34, 1)
+accent_color = Color(0.28, 0.72, 0.98, 1)
+speed_multiplier = 1.12
+reload_multiplier = 0.9
+jump_multiplier = 1.04
+max_health = 95

@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/interactable_node.gd" id="1_inter"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_area"]
+radius = 1.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_visual"]
+albedo_color = Color(0.98, 0.8, 0.14, 1)
+emission_enabled = true
+emission = Color(0.92, 0.72, 0.1, 1)
+emission_energy_multiplier = 0.35
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_visual"]
+size = Vector3(0.68, 0.68, 0.68)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pedestal"]
+top_radius = 0.45
+bottom_radius = 0.52
+height = 0.2
+
+[node name="InteractableItem" type="Area3D"]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_inter")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("SphereShape3D_area")
+
+[node name="Pedestal" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("CylinderMesh_pedestal")
+
+[node name="Visual" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+material_override = SubResource("StandardMaterial3D_visual")
+mesh = SubResource("BoxMesh_visual")
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+billboard = 1
+text = "Evidencia"
+font_size = 38
+outline_size = 9

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/character_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "rey_carton"
+display_name = "El Rey del Cartón"
+role = "Monarca de la Maqueta Nacional"
+quote = "Aquí mando yo... mientras no llueva."
+bio = "Con corona de engranajes y golilla de papel kraft. Alta resistencia y saltos majestuosos para dominar cualquier diorama."
+sprite_path = "res://assets/sprites/characters/rey_carton.png"
+glb_path = "res://assets/models/characters/rey_carton.glb"
+prefer_glb = true
+standee_height = 2.05
+model_scale = 1.0
+cardboard_tint = Color(0.65, 0.47, 0.27, 1)
+accent_color = Color(0.98, 0.8, 0.08, 1)
+speed_multiplier = 1.0
+reload_multiplier = 0.95
+jump_multiplier = 1.12
+max_health = 115

@@ -1,0 +1,455 @@
+[gd_scene load_steps=31 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/world_mission_controller.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/world/enemy_shooter.tscn" id="4_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/world/world_pickup.tscn" id="5_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/world/level_portal.tscn" id="6_portal"]
+[ext_resource type="PackedScene" path="res://scenes/world/pose_mission_zone.tscn" id="7_pose"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_exito"]
+sky_top_color = Color(0.24, 0.28, 0.34, 1)
+sky_horizon_color = Color(0.45, 0.46, 0.5, 1)
+ground_bottom_color = Color(0.16, 0.18, 0.21, 1)
+ground_horizon_color = Color(0.32, 0.35, 0.4, 1)
+
+[sub_resource type="Sky" id="Sky_exito"]
+sky_material = SubResource("ProceduralSkyMaterial_exito")
+
+[sub_resource type="Environment" id="Environment_exito"]
+background_mode = 2
+sky = SubResource("Sky_exito")
+ambient_light_source = 3
+tonemap_mode = 3
+tonemap_exposure = 1.08
+ssao_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.36, 0.39, 0.44, 1)
+fog_density = 0.008
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(36, 1, 60)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_asphalt"]
+albedo_color = Color(0.26, 0.28, 0.32, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_asphalt"]
+size = Vector3(36, 1, 22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tile"]
+albedo_color = Color(0.88, 0.85, 0.8, 1)
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_tile"]
+size = Vector3(32, 1, 36)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cardboard"]
+albedo_color = Color(0.77, 0.63, 0.46, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_parapet"]
+size = Vector3(13.8, 3.2, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_facade_wing"]
+size = Vector3(13.2, 5.4, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_facade_wing"]
+size = Vector3(13.2, 5.4, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_taurus"]
+transparency = 1
+albedo_color = Color(0.18, 0.5, 0.82, 0.86)
+emission_enabled = true
+emission = Color(0.08, 0.28, 0.58, 1)
+emission_energy_multiplier = 0.45
+roughness = 0.28
+
+[sub_resource type="BoxMesh" id="BoxMesh_taurus"]
+size = Vector3(2.3, 2.3, 5.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_taurus"]
+size = Vector3(2.3, 2.3, 5.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yellow_banner"]
+albedo_color = Color(0.98, 0.8, 0.08, 1)
+roughness = 0.65
+
+[sub_resource type="BoxMesh" id="BoxMesh_banner"]
+size = Vector3(4.8, 1.2, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gondola"]
+albedo_color = Color(0.62, 0.45, 0.28, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_gondola"]
+size = Vector3(1.3, 3.2, 12.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gondola"]
+size = Vector3(1.3, 3.2, 12.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cover"]
+size = Vector3(2.8, 1.35, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cover"]
+size = Vector3(2.8, 1.35, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_drone"]
+size = Vector3(0.85, 0.24, 0.85)
+
+[node name="LevelExito" type="Node3D"]
+
+[node name="MissionController" type="Node" parent="."]
+script = ExtResource("1_ctrl")
+world_id = "exito"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_exito")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.913545, -0.27216, 0.302264, 0, 0.743145, 0.669131, -0.406737, -0.611281, 0.678897, 10, 16, 18)
+light_color = Color(1, 0.9, 0.76, 1)
+light_energy = 1.55
+shadow_enabled = true
+
+[node name="HallLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, -2)
+light_color = Color(1, 0.98, 0.92, 1)
+light_energy = 2.6
+omni_range = 22.0
+
+[node name="CheckoutSpot" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 4.8, -16.5)
+light_color = Color(1, 0.84, 0.62, 1)
+light_energy = 2.6
+omni_range = 18.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 2)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="Asphalt" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 20.5)
+material_override = SubResource("StandardMaterial3D_asphalt")
+mesh = SubResource("BoxMesh_asphalt")
+
+[node name="InteriorTile" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -8.5)
+material_override = SubResource("StandardMaterial3D_tile")
+mesh = SubResource("BoxMesh_tile")
+
+[node name="Facade" type="Node3D" parent="."]
+
+[node name="Parapet" type="MeshInstance3D" parent="Facade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.3, 9.5)
+material_override = SubResource("StandardMaterial3D_cardboard")
+mesh = SubResource("BoxMesh_parapet")
+
+[node name="ExitoLogo" type="Label3D" parent="Facade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.35, 10.02)
+modulate = Color(0.18, 0.16, 0.15, 1)
+text = "éx!to"
+font_size = 180
+outline_size = 16
+outline_modulate = Color(0.98, 0.8, 0.08, 1)
+
+[node name="WallLeft" type="StaticBody3D" parent="Facade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 2.7, 9.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Facade/WallLeft"]
+material_override = SubResource("StandardMaterial3D_cardboard")
+mesh = SubResource("BoxMesh_facade_wing")
+
+[node name="Col" type="CollisionShape3D" parent="Facade/WallLeft"]
+shape = SubResource("BoxShape3D_facade_wing")
+
+[node name="WallRight" type="StaticBody3D" parent="Facade"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 2.7, 9.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Facade/WallRight"]
+material_override = SubResource("StandardMaterial3D_cardboard")
+mesh = SubResource("BoxMesh_facade_wing")
+
+[node name="Col" type="CollisionShape3D" parent="Facade/WallRight"]
+shape = SubResource("BoxShape3D_facade_wing")
+
+[node name="TaurusLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(0.374607, 0, 0.927184, 0, 1, 0, -0.927184, 0, 0.374607, -9.2, 0, 14.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="TaurusLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+material_override = SubResource("StandardMaterial3D_taurus")
+mesh = SubResource("BoxMesh_taurus")
+
+[node name="Col" type="CollisionShape3D" parent="TaurusLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+shape = SubResource("BoxShape3D_taurus")
+
+[node name="Tag" type="Label3D" parent="TaurusLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+billboard = 1
+text = "TAURUS · POLICÍA"
+font_size = 44
+outline_size = 8
+
+[node name="TaurusBeaconL" type="OmniLight3D" parent="TaurusLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0.8)
+light_color = Color(0.22, 0.65, 1, 1)
+light_energy = 3.5
+omni_range = 12.0
+
+[node name="TaurusRight" type="StaticBody3D" parent="."]
+transform = Transform3D(0.374607, 0, -0.927184, 0, 1, 0, 0.927184, 0, 0.374607, 9.2, 0, 14.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="TaurusRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+material_override = SubResource("StandardMaterial3D_taurus")
+mesh = SubResource("BoxMesh_taurus")
+
+[node name="Col" type="CollisionShape3D" parent="TaurusRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+shape = SubResource("BoxShape3D_taurus")
+
+[node name="Tag" type="Label3D" parent="TaurusRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
+billboard = 1
+text = "TAURUS · POLICÍA"
+font_size = 44
+outline_size = 8
+
+[node name="TaurusBeaconR" type="OmniLight3D" parent="TaurusRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0.8)
+light_color = Color(0.22, 0.65, 1, 1)
+light_energy = 3.5
+omni_range = 12.0
+
+[node name="SurveillanceDrone" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6.2, 12.2)
+material_override = SubResource("StandardMaterial3D_cardboard")
+mesh = SubResource("BoxMesh_drone")
+
+[node name="InteriorCover" type="Node3D" parent="."]
+
+[node name="YellowBanner" type="MeshInstance3D" parent="InteriorCover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.4, -3.5)
+material_override = SubResource("StandardMaterial3D_yellow_banner")
+mesh = SubResource("BoxMesh_banner")
+
+[node name="BannerText" type="Label3D" parent="InteriorCover/YellowBanner"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.08)
+modulate = Color(0.12, 0.11, 0.1, 1)
+text = "éx!to · ZONA DE TIROTEO"
+font_size = 70
+
+[node name="GondolaLeft" type="StaticBody3D" parent="InteriorCover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 1.6, -2.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="InteriorCover/GondolaLeft"]
+material_override = SubResource("StandardMaterial3D_gondola")
+mesh = SubResource("BoxMesh_gondola")
+
+[node name="Col" type="CollisionShape3D" parent="InteriorCover/GondolaLeft"]
+shape = SubResource("BoxShape3D_gondola")
+
+[node name="GondolaRight" type="StaticBody3D" parent="InteriorCover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 1.6, -2.0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="InteriorCover/GondolaRight"]
+material_override = SubResource("StandardMaterial3D_gondola")
+mesh = SubResource("BoxMesh_gondola")
+
+[node name="Col" type="CollisionShape3D" parent="InteriorCover/GondolaRight"]
+shape = SubResource("BoxShape3D_gondola")
+
+[node name="CoverEntrance" type="StaticBody3D" parent="InteriorCover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.675, 16.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="InteriorCover/CoverEntrance"]
+material_override = SubResource("StandardMaterial3D_cardboard")
+mesh = SubResource("BoxMesh_cover")
+
+[node name="Col" type="CollisionShape3D" parent="InteriorCover/CoverEntrance"]
+shape = SubResource("BoxShape3D_cover")
+
+[node name="CoverAisleA" type="StaticBody3D" parent="InteriorCover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.675, 2.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="InteriorCover/CoverAisleA"]
+material_override = SubResource("StandardMaterial3D_cardboard")
+mesh = SubResource("BoxMesh_cover")
+
+[node name="Col" type="CollisionShape3D" parent="InteriorCover/CoverAisleA"]
+shape = SubResource("BoxShape3D_cover")
+
+[node name="CoverAisleB" type="StaticBody3D" parent="InteriorCover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0.675, -4.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="InteriorCover/CoverAisleB"]
+material_override = SubResource("StandardMaterial3D_cardboard")
+mesh = SubResource("BoxMesh_cover")
+
+[node name="Col" type="CollisionShape3D" parent="InteriorCover/CoverAisleB"]
+shape = SubResource("BoxShape3D_cover")
+
+[node name="CoverCheckout" type="StaticBody3D" parent="InteriorCover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0.675, -11.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="InteriorCover/CoverCheckout"]
+material_override = SubResource("StandardMaterial3D_cardboard")
+mesh = SubResource("BoxMesh_cover")
+
+[node name="Col" type="CollisionShape3D" parent="InteriorCover/CoverCheckout"]
+shape = SubResource("BoxShape3D_cover")
+
+[node name="BaySign" type="Label3D" parent="InteriorCover"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -23.5)
+text = "MUELLE DEL BLINDADO
+YA SE FUE HACE 16 HORAS"
+font_size = 56
+outline_size = 10
+
+[node name="WeaponsAndPickups" type="Node3D" parent="."]
+
+[node name="PickupEscopeta" parent="WeaponsAndPickups" instance=ExtResource("5_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, 13.0)
+pickup_type = "weapon"
+weapon_id = "escopeta"
+display_title = "Escopeta de Goma"
+mission_id = "exito_armas"
+
+[node name="PickupSubfusil" parent="WeaponsAndPickups" instance=ExtResource("5_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0, 0, 1.5)
+pickup_type = "weapon"
+weapon_id = "subfusil"
+display_title = "Subfusil Hora 16"
+mission_id = "exito_armas"
+
+[node name="PickupLanzagranadas" parent="WeaponsAndPickups" instance=ExtResource("5_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0, -9.8)
+pickup_type = "weapon"
+weapon_id = "lanzagranadas"
+display_title = "Lanzagranadas de Cartón"
+mission_id = ""
+
+[node name="MedkitEntrada" parent="WeaponsAndPickups" instance=ExtResource("5_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, 11.2)
+pickup_type = "medkit"
+amount = 40
+display_title = "Botiquín de Cartón"
+
+[node name="MedkitPasillo" parent="WeaponsAndPickups" instance=ExtResource("5_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -4.5)
+pickup_type = "medkit"
+amount = 45
+display_title = "Botiquín de Cartón"
+
+[node name="AmmoBox" parent="WeaponsAndPickups" instance=ExtResource("5_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, -11.2)
+pickup_type = "ammo"
+display_title = "Caja de Munición"
+
+[node name="ArmedEnemies" type="Node3D" parent="."]
+
+[node name="EnemyParqueadero" parent="ArmedEnemies" instance=ExtResource("4_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 13.8)
+enemy_name = "Atracador del Parqueadero"
+max_hp = 6
+mission_id = "exito_tiroteo"
+fire_interval = 1.85
+shot_damage = 8
+patrol_offset = Vector3(2.0, 0, 0)
+
+[node name="EnemyPuerta" parent="ArmedEnemies" instance=ExtResource("4_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, 5.8)
+enemy_name = "Vigía de la Entrada"
+max_hp = 8
+mission_id = "exito_tiroteo"
+fire_interval = 1.65
+shot_damage = 10
+patrol_offset = Vector3(2.8, 0, 0)
+
+[node name="EnemyPasilloIzq" parent="ArmedEnemies" instance=ExtResource("4_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -1.5)
+enemy_name = "Atracador Pasillo 1"
+max_hp = 8
+mission_id = "exito_tiroteo"
+fire_interval = 1.55
+shot_damage = 10
+patrol_offset = Vector3(1.6, 0, 2.2)
+
+[node name="EnemyPasilloDer" parent="ArmedEnemies" instance=ExtResource("4_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -6.5)
+enemy_name = "Tirador de Góndola"
+max_hp = 8
+mission_id = "exito_tiroteo"
+fire_interval = 1.45
+shot_damage = 10
+patrol_offset = Vector3(1.5, 0, 2.0)
+
+[node name="EnemyCajas" parent="ArmedEnemies" instance=ExtResource("4_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -13.5)
+enemy_name = "Encapuchado de Caja Rápida"
+max_hp = 10
+mission_id = "exito_tiroteo"
+fire_interval = 1.5
+shot_damage = 11
+patrol_offset = Vector3(2.4, 0, 0)
+
+[node name="BossCapitanHora16" parent="ArmedEnemies" instance=ExtResource("4_enemy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -18.2)
+enemy_name = "Capitán Hora 16"
+max_hp = 26
+is_boss = true
+mission_id = "exito_jefe"
+credibility_reward = 15
+detection_range = 26.0
+fire_interval = 1.85
+burst_count = 3
+shot_damage = 11
+shot_speed = 19.0
+patrol_offset = Vector3(4.2, 0, 0)
+move_speed = 2.6
+body_color = Color(0.16, 0.28, 0.56, 1)
+
+[node name="PoseMuelleBlindado" parent="." instance=ExtResource("7_pose")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -21.4)
+zone_title = "Foto Oficial: Muelle del Blindado"
+prompt_hint = "Pulsa [F]: ¡Firme por la Patria!"
+required_poses = Array[String](["firme_patria"])
+mission_id = "exito_pose"
+completion_message = "¡Operativo dominado! Pose 'Firme por la Patria' frente al muelle vacío."
+
+[node name="PortalToNoticiero" parent="." instance=ExtResource("6_portal")]
+transform = Transform3D(0.900447, 0, -0.434966, 0, 1, 0, 0.434966, 0, 0.900447, 6.8, 0, -21.2)
+destination_world_id = "noticiero"
+portal_title = "SALIDA HACIA EL ESTUDIO TV"
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 22.5)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

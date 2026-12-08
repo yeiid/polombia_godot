@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/world_pickup.gd" id="1_pickup"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pickup"]
+radius = 1.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_crate"]
+size = Vector3(0.86, 0.56, 0.62)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pad"]
+top_radius = 0.68
+bottom_radius = 0.74
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pad"]
+albedo_color = Color(0.26, 0.22, 0.18, 1)
+roughness = 0.9
+
+[node name="WorldPickup" type="Area3D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_pickup")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("SphereShape3D_pickup")
+
+[node name="BasePad" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+material_override = SubResource("StandardMaterial3D_pad")
+mesh = SubResource("CylinderMesh_pad")
+
+[node name="CrateVisual" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+mesh = SubResource("BoxMesh_crate")
+
+[node name="GlowLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+light_color = Color(0.98, 0.72, 0.12, 1)
+light_energy = 1.8
+omni_range = 6.0
+
+[node name="Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, 0)
+billboard = 1
+text = "ARMA TÁCTICA"
+font_size = 40
+outline_size = 9

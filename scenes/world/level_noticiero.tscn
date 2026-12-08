@@ -1,0 +1,244 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/world_mission_controller.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/world/combat_target.tscn" id="4_target"]
+[ext_resource type="PackedScene" path="res://scenes/world/interactable_item.tscn" id="5_inter"]
+[ext_resource type="PackedScene" path="res://scenes/world/level_portal.tscn" id="6_portal"]
+[ext_resource type="PackedScene" path="res://scenes/world/pose_mission_zone.tscn" id="7_pose"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tv"]
+sky_top_color = Color(0.04, 0.07, 0.13, 1)
+sky_horizon_color = Color(0.08, 0.13, 0.22, 1)
+ground_bottom_color = Color(0.03, 0.05, 0.09, 1)
+ground_horizon_color = Color(0.06, 0.1, 0.16, 1)
+
+[sub_resource type="Sky" id="Sky_tv"]
+sky_material = SubResource("ProceduralSkyMaterial_tv")
+
+[sub_resource type="Environment" id="Environment_tv"]
+background_mode = 2
+sky = SubResource("Sky_tv")
+ambient_light_source = 3
+tonemap_mode = 3
+tonemap_exposure = 1.12
+ssao_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.05, 0.09, 0.16, 1)
+fog_density = 0.014
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_floor"]
+size = Vector3(36, 1, 36)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_studio_floor"]
+albedo_color = Color(0.1, 0.13, 0.19, 1)
+metallic = 0.2
+roughness = 0.32
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(36, 1, 36)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stage"]
+albedo_color = Color(0.15, 0.39, 0.68, 1)
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_stage"]
+size = Vector3(14, 0.08, 11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_screen"]
+albedo_color = Color(0.09, 0.25, 0.34, 1)
+emission_enabled = true
+emission = Color(0.14, 0.42, 0.56, 1)
+emission_energy_multiplier = 0.75
+
+[sub_resource type="BoxMesh" id="BoxMesh_screen"]
+size = Vector3(12, 5.4, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_desk"]
+albedo_color = Color(0.64, 0.46, 0.28, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_desk"]
+size = Vector3(8.4, 1.3, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_desk"]
+size = Vector3(8.4, 1.3, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.06, 0.09, 0.15, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_back"]
+size = Vector3(36, 11, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_drone"]
+albedo_color = Color(0.77, 0.6, 0.42, 1)
+emission_enabled = true
+emission = Color(0.95, 0.85, 0.2, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_drone"]
+size = Vector3(1.1, 0.35, 0.9)
+
+[node name="LevelNoticiero" type="Node3D"]
+
+[node name="MissionController" type="Node" parent="."]
+script = ExtResource("1_ctrl")
+world_id = "noticiero"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_tv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.939693, 0.280166, -0.196175, 0, 0.573576, 0.819152, 0.34202, -0.769751, 0.538986, 0, 14, 8)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 1.45
+shadow_enabled = true
+
+[node name="StageSpot" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -5.5)
+light_color = Color(1, 0.9, 0.72, 1)
+light_energy = 3.2
+omni_range = 24.0
+
+[node name="BlueWashL" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 4.8, -10)
+light_color = Color(0.24, 0.52, 0.98, 1)
+light_energy = 2.4
+omni_range = 20.0
+
+[node name="BlueWashR" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 4.8, -10)
+light_color = Color(0.24, 0.52, 0.98, 1)
+light_energy = 2.4
+omni_range = 20.0
+
+[node name="StudioFloor" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="StudioFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_floor")
+
+[node name="Mesh" type="MeshInstance3D" parent="StudioFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+material_override = SubResource("StandardMaterial3D_studio_floor")
+mesh = SubResource("BoxMesh_floor")
+
+[node name="StageCarpet" type="MeshInstance3D" parent="StudioFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -4.5)
+material_override = SubResource("StandardMaterial3D_stage")
+mesh = SubResource("BoxMesh_stage")
+
+[node name="BackWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -16.5)
+material_override = SubResource("StandardMaterial3D_wall")
+mesh = SubResource("BoxMesh_wall_back")
+
+[node name="MainScreen" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, -14.2)
+material_override = SubResource("StandardMaterial3D_screen")
+mesh = SubResource("BoxMesh_screen")
+
+[node name="ScreenHeadline" type="Label3D" parent="MainScreen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.2)
+text = "EN VIVO · NOTICIERO POLOMBIA
+ÚLTIMA HORA: TODO ESTÁ INVENTADO"
+font_size = 76
+outline_size = 12
+
+[node name="AnchorDesk" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -7.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="AnchorDesk"]
+material_override = SubResource("StandardMaterial3D_desk")
+mesh = SubResource("BoxMesh_desk")
+
+[node name="Col" type="CollisionShape3D" parent="AnchorDesk"]
+shape = SubResource("BoxShape3D_desk")
+
+[node name="StudioDrones" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4, -7.5)
+material_override = SubResource("StandardMaterial3D_drone")
+mesh = SubResource("BoxMesh_drone")
+
+[node name="PanelTargets" type="Node3D" parent="."]
+
+[node name="TargetPresentador" parent="PanelTargets" instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -4.6)
+target_name = "Presentador Estrella"
+max_hp = 4
+mission_id = "tv_panel"
+
+[node name="TargetOpinador" parent="PanelTargets" instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, -4.6)
+target_name = "Opinador Oficialista"
+max_hp = 4
+mission_id = "tv_panel"
+
+[node name="TargetDronOculto" parent="PanelTargets" instance=ExtResource("4_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.8)
+target_name = "Dron de Bodega TV"
+max_hp = 4
+is_invisible = true
+mission_id = "tv_panel"
+credibility_reward = 10
+
+[node name="StudioMissions" type="Node3D" parent="."]
+
+[node name="Teleprompter" parent="StudioMissions" instance=ExtResource("5_inter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0, 1.8)
+item_title = "Teleprompter de Titulares Falsos"
+action_verb = "Sabotear"
+completion_message = "¡Teleprompter corregido! Ahora salen al aire las cifras reales."
+mission_id = "tv_teleprompter"
+credibility_reward = 10
+allow_flash_capture = false
+
+[node name="ConsolaEncuestas" parent="StudioMissions" instance=ExtResource("5_inter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8, 0, 1.8)
+item_title = "Consola de Encuestas Infladas"
+action_verb = "Sabotear"
+completion_message = "¡Encuesta maquillada desconectada en plena emisión!"
+mission_id = "tv_teleprompter"
+credibility_reward = 10
+allow_flash_capture = false
+
+[node name="PautaFantasma" parent="StudioMissions" instance=ExtResource("5_inter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, -10.5)
+item_title = "Contrato de Pauta Fantasma"
+action_verb = "Capturar Evidencia"
+completion_message = "Evidencia capturada: Pauta millonaria disfrazada de 'noticia neutral'."
+mission_id = "tv_pauta"
+hide_visual_on_complete = true
+
+[node name="GuionComodo" parent="StudioMissions" instance=ExtResource("5_inter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -10.5)
+item_title = "Guion de Preguntas Cómodas"
+action_verb = "Capturar Evidencia"
+completion_message = "Evidencia capturada: Entrevista pactada palabra por palabra."
+mission_id = "tv_pauta"
+hide_visual_on_complete = true
+
+[node name="PoseEnVivo" parent="." instance=ExtResource("7_pose")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.8)
+zone_title = "Cámara 1 · Señal En Vivo"
+prompt_hint = "Pulsa [F] Firme por la Patria o [G] Discurso"
+required_poses = Array[String](["firme_patria", "discurso"])
+mission_id = "tv_pose"
+completion_message = "¡Récord de rating! Interrumpiste la transmisión con una pose en vivo."
+credibility_reward = 15
+
+[node name="PortalToMenu" parent="." instance=ExtResource("6_portal")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 12.5, 0, -3.5)
+destination_world_id = ""
+portal_title = "FINAL DE EMISIÓN"
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 9.5)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

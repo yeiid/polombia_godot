@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="WorldData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/world_data.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/resources/mission_data.gd" id="2_mission"]
+
+[sub_resource type="Resource" id="Mission_exito_armas"]
+script = ExtResource("2_mission")
+id = "exito_armas"
+title = "Recoger arsenal táctico en las cajas (Escopeta y Subfusil)"
+description = "Equipa la Escopeta de Goma [2] y el Subfusil Hora 16 [3] repartidos en el operativo."
+target_count = 2
+credibility_reward = 8
+xp_reward = 25
+
+[sub_resource type="Resource" id="Mission_exito_tiroteo"]
+script = ExtResource("2_mission")
+id = "exito_tiroteo"
+title = "Sobrevivir al tiroteo y abatir atracadores armados [1-4]"
+description = "Usa coberturas, esquiva disparos enemigos y derrota a los 5 atracadores de los pasillos."
+target_count = 5
+credibility_reward = 10
+xp_reward = 35
+
+[sub_resource type="Resource" id="Mission_exito_jefe"]
+script = ExtResource("2_mission")
+id = "exito_jefe"
+title = "Derrotar al Jefe: Capitán Hora 16 en la zona de cajas"
+description = "Enfrenta al Capitán Hora 16 con ráfagas y lanzagranadas hasta derribar su blindaje de cartón."
+target_count = 1
+credibility_reward = 15
+xp_reward = 60
+
+[sub_resource type="Resource" id="Mission_exito_pose"]
+script = ExtResource("2_mission")
+id = "exito_pose"
+title = "Posar '¡Firme por la Patria!' en el Muelle del Blindado [F]"
+description = "Tras controlar el tiroteo, párate en el punto de foto del muelle y pulsa [F]."
+target_count = 1
+credibility_reward = 12
+xp_reward = 35
+
+[resource]
+script = ExtResource("1_world")
+id = "exito"
+order_index = 2
+display_name = "Mundo 2: El Éxito de Cartagena"
+short_name = "2. El Éxito"
+subtitle = "Tiroteo Total · Operativo Hora 16"
+description = "Mundo de acción y tiroteos: recoge Pistola, Escopeta, Subfusil y Lanzagranadas, cúbrete entre góndolas contra enemigos que devuelven fuego y derrota al Jefe Capitán Hora 16."
+scene_path = "res://scenes/world/level_exito.tscn"
+next_world_id = "noticiero"
+theme_color = Color(0.98, 0.8, 0.08, 1)
+world_mode = "shootout"
+available_weapons = Array[String](["pistola", "escopeta", "subfusil", "lanzagranadas"])
+unlocked_weapons_start = Array[String](["pistola"])
+allow_poses = true
+missions = Array[ExtResource("2_mission")]([SubResource("Mission_exito_armas"), SubResource("Mission_exito_tiroteo"), SubResource("Mission_exito_jefe"), SubResource("Mission_exito_pose")])
