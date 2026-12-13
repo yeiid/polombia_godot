@@ -17,6 +17,7 @@ signal campaign_completed()
 signal feedback_posted(message: String, duration: float)
 signal interact_prompt_changed(prompt_text: String)
 signal hazard_alert_changed(alert_text: String, active: bool)
+signal touch_controls_mode_changed(active: bool)
 
 const SAVE_PATH: String = "user://polombia_save_v2.json"
 const LEGACY_SAVE_PATH: String = "user://polombia_save_v1.json"
@@ -82,6 +83,7 @@ var is_reloading: bool = false
 var reload_progress: float = 0.0
 
 var camera_mode: String = "far"
+var touch_controls_mode: String = "auto"
 var speed_multiplier: float = 1.0
 var reload_multiplier: float = 1.0
 var jump_multiplier: float = 1.0
@@ -94,10 +96,34 @@ var _world_completion_notified: bool = false
 
 func _ready() -> void:
 	_ensure_input_actions()
+	if OS.has_feature("android") or OS.has_feature("ios") or OS.has_feature("mobile"):
+		get_tree().set_quit_on_go_back(false)
 	_load_ammo_catalog()
 	_load_save()
 	_apply_character_stats(get_selected_character(), true)
 	_reset_weapon_ammo_defaults()
+
+
+func is_touch_controls_active() -> bool:
+	if touch_controls_mode == "on":
+		return true
+	if touch_controls_mode == "off":
+		return false
+	return (
+		OS.has_feature("android")
+		or OS.has_feature("ios")
+		or OS.has_feature("mobile")
+		or DisplayServer.is_touchscreen_available()
+	)
+
+
+func cycle_touch_controls_mode() -> String:
+	var order: Array[String] = ["auto", "on", "off"]
+	var idx: int = order.find(touch_controls_mode)
+	touch_controls_mode = order[(idx + 1) % order.size()]
+	save_progress()
+	touch_controls_mode_changed.emit(is_touch_controls_active())
+	return touch_controls_mode
 
 
 func get_selected_character() -> CharacterData:
@@ -610,6 +636,7 @@ func save_progress() -> void:
 		"credibility": credibility,
 		"xp": xp,
 		"worlds_completed": worlds_completed,
+		"touch_controls_mode": touch_controls_mode,
 	}
 	var file: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file != null:
@@ -632,6 +659,9 @@ func _load_save() -> void:
 	last_world_id = str(data.get("last_world_id", "selva"))
 	credibility = clampi(int(data.get("credibility", 50)), 0, 100)
 	xp = maxi(0, int(data.get("xp", 0)))
+	var saved_touch: String = str(data.get("touch_controls_mode", "auto"))
+	if saved_touch in ["auto", "on", "off"]:
+		touch_controls_mode = saved_touch
 	var saved_worlds: Variant = data.get("worlds_completed", [])
 	if saved_worlds is Array:
 		worlds_completed.clear()

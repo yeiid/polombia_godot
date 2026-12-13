@@ -60,6 +60,11 @@ func _ready() -> void:
 	_apply_responsive_breakpoints()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		get_tree().quit()
+
+
 func _apply_responsive_breakpoints() -> void:
 	if poster_column != null:
 		# Ocultar el póster lateral solo en ventanas muy estrechas (< 880px) para priorizar jugabilidad

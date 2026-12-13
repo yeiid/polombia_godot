@@ -32,6 +32,7 @@ extends CanvasLayer
 @onready var reload_bar: ProgressBar = %ReloadBar
 @onready var ammo_grid: GridContainer = %AmmoGrid
 @onready var pose_grid: GridContainer = %PoseGrid
+@onready var controls_panel: PanelContainer = %ControlsPanel
 @onready var controls_hint: Label = %ControlsHint
 
 @onready var pause_menu: PauseMenuController = $PauseMenu
@@ -53,6 +54,7 @@ func _ready() -> void:
 	GameManager.feedback_posted.connect(_on_feedback_posted)
 	GameManager.interact_prompt_changed.connect(_on_interact_prompt_changed)
 	GameManager.hazard_alert_changed.connect(_on_hazard_alert_changed)
+	GameManager.touch_controls_mode_changed.connect(_on_touch_controls_mode_changed)
 
 	camera_btn.pressed.connect(func() -> void: GameManager.cycle_camera_mode())
 	menu_btn.pressed.connect(func() -> void:
@@ -69,7 +71,13 @@ func _ready() -> void:
 
 	_build_pose_buttons()
 	_sync_initial_state()
+	_on_touch_controls_mode_changed(GameManager.is_touch_controls_active())
 	_update_responsive_pills()
+
+
+func _on_touch_controls_mode_changed(active: bool) -> void:
+	if controls_panel != null:
+		controls_panel.visible = not active
 
 
 func _update_responsive_pills() -> void:

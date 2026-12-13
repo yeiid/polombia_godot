@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwk1nilndoco1"
 path.s3tc="res://.godot/imported/rey_carton_Image_0.png-3fc2923a699f72497d6435c17998d6f2.s3tc.ctex"
+path.etc2="res://.godot/imported/rey_carton_Image_0.png-3fc2923a699f72497d6435c17998d6f2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/rey_carton_Image_0.png"
-dest_files=["res://.godot/imported/rey_carton_Image_0.png-3fc2923a699f72497d6435c17998d6f2.s3tc.ctex"]
+dest_files=["res://.godot/imported/rey_carton_Image_0.png-3fc2923a699f72497d6435c17998d6f2.s3tc.ctex", "res://.godot/imported/rey_carton_Image_0.png-3fc2923a699f72497d6435c17998d6f2.etc2.ctex"]
 
 [params]
 

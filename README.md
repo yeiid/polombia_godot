@@ -29,8 +29,19 @@ Videojuego 3D de sátira política con estética de **diorama de cartón corruga
 - `data/characters/` & `data/worlds/` — Recursos tipados `.tres` (`CharacterData`, `WorldData`, `MissionData`)
 - `scenes/` & `scripts/` — Menú principal responsive, HUD contextual, menú de pausa (`ESC`), mundos y controlador del jugador
 - `docs/DIRECCION_PROYECTO.md` — Documento de dirección y buenas prácticas
+- `docs/GOOGLE_PLAY_GUIA.md` — Guía de instalación Android y publicación en Google Play
 
 ## Ejecutar localmente
 
 1. Abre el proyecto con **Godot 4.7.2+** (`project.godot`).
 2. Presiona **F5** para iniciar desde el Menú Principal (`scenes/ui/main_menu.tscn`).
+
+## Compilar para Android / Google Play
+
+Incluye controles táctiles automáticos ([`MobileControls`](scripts/ui/mobile_controls.gd)), orientación horizontal (`SENSOR_LANDSCAPE`) y texturas `ETC2/ASTC`:
+
+```bash
+./scripts/tools/export_android.sh both
+```
+
+Consulta [docs/GOOGLE_PLAY_GUIA.md](docs/GOOGLE_PLAY_GUIA.md) para el paso a paso completo.

@@ -12,6 +12,7 @@ extends CanvasLayer
 @onready var btn_resume: Button = %BtnResume
 @onready var btn_restart: Button = %BtnRestart
 @onready var btn_main_menu: Button = %BtnMainMenu
+@onready var btn_touch_mode: Button = %BtnTouchMode
 
 var _is_open: bool = false
 
@@ -23,6 +24,9 @@ func _ready() -> void:
 	btn_resume.pressed.connect(close_menu)
 	btn_restart.pressed.connect(_on_restart_pressed)
 	btn_main_menu.pressed.connect(_on_main_menu_pressed)
+	if btn_touch_mode != null:
+		btn_touch_mode.pressed.connect(_on_touch_mode_pressed)
+		_refresh_touch_btn()
 	overlay.resized.connect(_fit_modal_to_viewport)
 
 	GameManager.character_changed.connect(func(_c: CharacterData) -> void:
@@ -40,6 +44,12 @@ func _fit_modal_to_viewport() -> void:
 	var w: float = clampf(vp.x - 44.0, 320.0, 760.0)
 	var h: float = clampf(vp.y - 40.0, 300.0, 560.0)
 	modal_panel.custom_minimum_size = Vector2(w, h)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if not MapManager.is_transitioning():
+			toggle_menu()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -172,3 +182,15 @@ func _on_restart_pressed() -> void:
 func _on_main_menu_pressed() -> void:
 	close_menu()
 	MapManager.go_to_main_menu()
+
+
+func _on_touch_mode_pressed() -> void:
+	GameManager.cycle_touch_controls_mode()
+	_refresh_touch_btn()
+
+
+func _refresh_touch_btn() -> void:
+	if btn_touch_mode == null:
+		return
+	var labels: Dictionary = {"auto": "TÁCTIL: AUTO", "on": "TÁCTIL: SÍ", "off": "TÁCTIL: NO"}
+	btn_touch_mode.text = str(labels.get(GameManager.touch_controls_mode, "TÁCTIL: AUTO"))

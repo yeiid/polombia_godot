@@ -45,6 +45,11 @@ var _was_on_floor: bool = true
 var _last_move_dir: Vector3 = Vector3.ZERO
 var _nearest_interactable: Node3D = null
 
+var _touch_move: Vector2 = Vector2.ZERO
+var _touch_sprint: bool = false
+var _touch_fire_held: bool = false
+var _touch_jump_queued: bool = false
+
 
 func _ready() -> void:
 	add_to_group("player")
@@ -52,6 +57,37 @@ func _ready() -> void:
 	GameManager.character_changed.connect(_on_character_changed)
 	_apply_active_character()
 	_apply_camera_transform(true)
+
+
+func set_touch_move(vec: Vector2, is_sprinting: bool) -> void:
+	_touch_move = vec.limit_length(1.0)
+	_touch_sprint = is_sprinting and _touch_move.length() > 0.2
+
+
+func add_camera_look_delta(delta_px: Vector2) -> void:
+	_cam_yaw -= delta_px.x * mouse_sensitivity * 0.85
+	_cam_pitch = clampf(_cam_pitch - delta_px.y * mouse_sensitivity * 0.72, -0.98, 0.14)
+
+
+func set_touch_fire(pressed: bool) -> void:
+	_touch_fire_held = pressed
+	if pressed and not get_tree().paused and not MapManager.is_transitioning():
+		trigger_fire()
+
+
+func trigger_touch_jump() -> void:
+	if not get_tree().paused and not MapManager.is_transitioning():
+		_touch_jump_queued = true
+
+
+func trigger_touch_interact() -> void:
+	if not get_tree().paused and not MapManager.is_transitioning():
+		_trigger_interact()
+
+
+func trigger_touch_reload() -> void:
+	if not get_tree().paused and not MapManager.is_transitioning():
+		start_reload()
 
 
 func _apply_active_character() -> void:
@@ -69,7 +105,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if get_tree().paused or MapManager.is_transitioning():
 		_orbit_dragging = false
 		_fire_held = false
+		_touch_fire_held = false
 		return
+
+	if event is InputEventMouse:
+		var me: InputEventMouse = event as InputEventMouse
+		if me.device == InputEvent.DEVICE_ID_EMULATION:
+			return
 
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event as InputEventMouseButton
@@ -154,7 +196,7 @@ func _cancel_pose() -> void:
 
 
 func _handle_auto_fire() -> void:
-	if not _fire_held or _fire_cooldown > 0.0 or GameManager.is_reloading:
+	if (not _fire_held and not _touch_fire_held) or _fire_cooldown > 0.0 or GameManager.is_reloading:
 		return
 	var cfg: Dictionary = GameManager.get_ammo_config()
 	if bool(cfg.get("autoFire", false)):
@@ -190,8 +232,9 @@ func _update_timers(delta: float) -> void:
 
 
 func _process_movement(delta: float) -> void:
-	var input_vec: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
-	var sprinting: bool = Input.is_action_pressed("sprint")
+	var kb_vec: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	var input_vec: Vector2 = kb_vec if kb_vec.length_squared() >= _touch_move.length_squared() else _touch_move
+	var sprinting: bool = Input.is_action_pressed("sprint") or _touch_sprint
 	var base_speed: float = (SPRINT_SPEED if sprinting else WALK_SPEED) * GameManager.speed_multiplier
 
 	var cam_basis: Basis = Basis(Vector3.UP, _cam_yaw)
@@ -208,9 +251,11 @@ func _process_movement(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, base_speed * 11.0 * delta)
 		velocity.z = move_toward(velocity.z, 0.0, base_speed * 11.0 * delta)
 
+	var jump_pressed: bool = Input.is_action_just_pressed("jump") or _touch_jump_queued
+	_touch_jump_queued = false
 	if not is_on_floor():
 		velocity.y -= GRAVITY * delta
-	elif Input.is_action_just_pressed("jump"):
+	elif jump_pressed:
 		_cancel_pose()
 		velocity.y = JUMP_VELOCITY * GameManager.jump_multiplier
 
@@ -443,7 +488,7 @@ func _update_visual_rig(delta: float) -> void:
 
 	current_state = desired
 	if visual_rig != null:
-		var sprinting: bool = Input.is_action_pressed("sprint")
+		var sprinting: bool = Input.is_action_pressed("sprint") or _touch_sprint
 		visual_rig.update_visual(
 			delta,
 			desired,
